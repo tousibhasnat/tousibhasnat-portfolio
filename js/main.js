@@ -15,15 +15,23 @@ const SITE = {
     { title: "Task Manager App",
       /* Edit after the repo README is written. Do not add features that are not in the code. */
       description: "A Flutter task manager app that demonstrates state management with the Provider package.",
-      tags: ["Flutter","Dart","Provider"],
+      tags: ["Flutter","Dart","Provider"], cat: "Dart",
       repo: "https://github.com/tousibhasnat/Task-Manager-app",
       live: null, screenshots: [], highlights: [] },
     { title: "Student Attendance Tracker",
       /* Edit after the repo README is written. Do not add features that are not in the code. */
       description: "A Flutter app for tracking student attendance, built with Provider for state management.",
-      tags: ["Flutter","Dart","Provider"],
+      tags: ["Flutter","Dart","Provider"], cat: "Dart",
       repo: "https://github.com/tousibhasnat/Student-Attendance-Tracker",
-      live: null, screenshots: [], highlights: [] }
+      live: null, screenshots: [], highlights: [] },
+    { title: "Blood Request System",
+      description: "A C++ project for managing blood requests, built while learning OOP.",
+      tags: ["C++","OOP"], cat: "C++",
+      repo: null, live: null, screenshots: [], highlights: [] },
+    { title: "Wallo — Expense Tracker",
+      description: "An income and expense tracker app, built while learning Dart.",
+      tags: ["Dart"], cat: "Dart",
+      repo: null, live: null, screenshots: [], highlights: [] }
   ]
 };
 
@@ -78,16 +86,31 @@ document.getElementById("skillGrid").innerHTML = SITE.skills.map(g =>
     `<li>${esc(i.n)}${i.focus ? "<small>Current focus</small>" : ""}</li>`).join("")}</ul></div>`).join("");
 
 /* projects */
-document.getElementById("projGrid").innerHTML = SITE.projects.map(p => {
-  const media = p.screenshots.length
-    ? `<div class="shots" tabindex="0" role="group" aria-label="${esc(p.title)} screenshots">${p.screenshots.map(s => `<img src="${esc(s.src)}" alt="${esc(s.alt)}" width="1280" height="800" loading="lazy">`).join("")}</div>`
-    : `<div class="shot">Screenshots coming soon</div>`;
-  const hl = p.highlights.length ? `<ul class="hl">${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
-  const live = ok(p.live) ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live demo${NEW}</a>` : "";
-  return `<article class="card proj">${media}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
-    <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${hl}
-    <div class="acts"><a class="btn ghost" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">${ICON.gh}View on GitHub${NEW}</a>${live}</div></article>`;
-}).join("");
+const CATS = ["All", ...new Set(SITE.projects.map(p => p.cat).filter(Boolean))];
+function renderProjects(cat) {
+  document.getElementById("projFilters").innerHTML = CATS.map(c =>
+    `<button type="button" data-cat="${esc(c)}" class="${c === cat ? "on" : ""}" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+  document.querySelectorAll("[data-cat]").forEach(b =>
+    b.addEventListener("click", () => renderProjects(b.dataset.cat)));
+  document.getElementById("projGrid").innerHTML = SITE.projects
+    .filter(p => cat === "All" || p.cat === cat).map(p => {
+    const media = p.screenshots.length
+      ? `<div class="shots" tabindex="0" role="group" aria-label="${esc(p.title)} screenshots">${p.screenshots.map(s => `<img src="${esc(s.src)}" alt="${esc(s.alt)}" width="1280" height="800" loading="lazy">`).join("")}</div>`
+      : `<div class="shot" aria-hidden="true">${esc(p.title)}</div>`;
+    const hl = p.highlights.length ? `<ul class="hl">${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
+    const live = ok(p.live) ? `<a class="btn primary" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live demo${NEW}</a>` : "";
+    const repo = ok(p.repo) ? `<a class="btn ghost" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">${ICON.gh}View on GitHub${NEW}</a>` : "";
+    return `<article class="card proj">${media}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+      <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${hl}
+      <div class="acts">${repo}${live}</div></article>`;
+  }).join("");
+  document.querySelectorAll("#projGrid .card").forEach(c => c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }));
+}
+renderProjects("All");
 
 /* contact */
 const links = [`<a class="card clink" href="${esc(SITE.github)}" target="_blank" rel="noopener noreferrer">${ICON.gh}<div>GitHub<span>@tousibhasnat</span></div>${NEW}</a>`];
@@ -106,3 +129,73 @@ document.querySelectorAll("h2, .lede, .card, .about p").forEach((el, i) => { el.
 document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }));
 
 document.getElementById("copy").textContent = "© " + new Date().getFullYear() + " Mohammed Tousib Hasnat";
+
+/* ---- Midnight Navy + Teal interactive upgrade ---- */
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* typing roles */
+  const roles = ["CSE Student at IIUC", "C, C++ & OOP", "Learning Data Structures", "Exploring AI & Cybersecurity"];
+  const typed = document.getElementById("typed");
+  if (typed && !reduce) {
+    let ri = 0, ci = roles[0].length, del = true;
+    (function type() {
+      const w = roles[ri];
+      typed.textContent = w.slice(0, ci);
+      if (!del) { ci++; if (ci > w.length) { del = true; return setTimeout(type, 1600); } }
+      else { ci--; if (ci === 0) { del = false; ri = (ri + 1) % roles.length; } }
+      setTimeout(type, del ? 34 : 68);
+    })();
+  }
+  /* counters */
+  document.querySelectorAll("[data-n]").forEach(b => {
+    const t = +b.dataset.n;
+    if (reduce) { b.textContent = t; return; }
+    let s = 0;
+    const iv = setInterval(() => { s++; b.textContent = s; if (s >= t) clearInterval(iv); }, t > 10 ? 45 : 260);
+  });
+  /* scroll progress */
+  const bar = document.getElementById("progress");
+  if (bar) addEventListener("scroll", () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  }, { passive: true });
+  /* data-structure node canvas */
+  const cv = document.getElementById("dsCanvas");
+  if (!cv || reduce) return;
+  const ctx = cv.getContext("2d");
+  let W, H, mx = -999, my = -999;
+  const nodes = Array.from({ length: 36 }, () => ({
+    x: Math.random(), y: Math.random(),
+    vx: (Math.random() - .5) * .0009, vy: (Math.random() - .5) * .0009
+  }));
+  function size() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+  size(); addEventListener("resize", size);
+  const home = document.getElementById("home");
+  home.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  home.addEventListener("pointerleave", () => { mx = my = -999; });
+  (function draw() {
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > 1) n.vx *= -1;
+      if (n.y < 0 || n.y > 1) n.vy *= -1;
+      const dx = n.x * W - mx, dy = n.y * H - my, d = Math.hypot(dx, dy);
+      if (d < 100 && d > 0) { n.x += dx / d * .0016; n.y += dy / d * .0016; }
+    });
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot((a.x - b.x) * W, (a.y - b.y) * H);
+      if (d < 130) {
+        ctx.strokeStyle = "rgba(56,189,248," + (0.34 - d / 400) + ")";
+        ctx.beginPath(); ctx.moveTo(a.x * W, a.y * H); ctx.lineTo(b.x * W, b.y * H); ctx.stroke();
+      }
+    }
+    nodes.forEach(n => {
+      ctx.fillStyle = "#0EA5B7";
+      ctx.beginPath(); ctx.arc(n.x * W, n.y * H, 2.4, 0, 7); ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();

@@ -7,9 +7,9 @@ const SITE = {
   openToInternships: true,
   profileImage: "assets/profile.jpg",
   skills: [
-    { group: "Mobile development", items: [{n:"Flutter",focus:true},{n:"Dart",focus:true}] },
-    { group: "Programming languages", items: [{n:"C"},{n:"C++"}] },
-    { group: "Data & backend", items: [{n:"Firebase"},{n:"SQLite"},{n:"REST API integration"}] }
+    { group: "Programming languages", items: [{n:"C"},{n:"C++"},{n:"Dart"}] },
+    { group: "Core concepts", items: [{n:"OOP"},{n:"Data Structures",focus:true}] },
+    { group: "Tools", items: [{n:"Git & GitHub"},{n:"VS Code"}] }
   ],
   projects: [
     { title: "Task Manager App",
